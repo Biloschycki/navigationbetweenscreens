@@ -14,13 +14,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
 
 @Composable
-fun LoginScreen(modifier: Modifier = Modifier) {
+fun LoginScreen(modifier: Modifier = Modifier, navController: NavController) {
 
     //composição janela
     Box(
-        modifier = modifier
+        modifier = modifier// parametro que não sobreescreve apenas adiciona/herda
             .fillMaxSize()
             .background(Color(0xFFED145B))
             .padding(32.dp)
@@ -32,7 +33,7 @@ fun LoginScreen(modifier: Modifier = Modifier) {
                 color = Color.White
             )
                 Button(
-                    onClick = {/*TODO*/},
+                    onClick = { navController.navigate("menu") },
                     colors = ButtonDefaults.buttonColors(Color.White),
                     modifier = Modifier.align(Alignment.Center)
                 ) {
